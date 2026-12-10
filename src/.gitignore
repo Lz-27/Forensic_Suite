@@ -1,0 +1,66 @@
+# Byte-compiled / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+ENV/
+
+# Herramientas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Build y distribución
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+*.whl
+
+# Datos locales y evidencia (nunca versionar)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/*.db
+logs/
+exports/
+evidencias/
+*.log
+
+# Configuración sensible
+.env
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Artefactos temporales
+tmp/
+temp/
+*.bak
+
+# El corpus sintético se versiona para pruebas offline
+!tests/fixtures/corpus/**

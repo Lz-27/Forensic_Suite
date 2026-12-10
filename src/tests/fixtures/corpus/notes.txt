@@ -1,0 +1,7 @@
+Forensic Suite SOC — corpus sintético
+===================================
+Este fichero no contiene datos reales. Se genera con semilla fija
+para pruebas de ingesta, detección y regresión.
+
+Dominios reservados: example.com, example.net
+Rangos reservados: 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24

@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "develop", "feature/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  QT_QPA_PLATFORM: offscreen
+
+jobs:
+  quality:
+    name: Lint, tipos y contratos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar proyecto y herramientas
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[cli,dev]"
+      - name: Ruff (lint)
+        run: ruff check .
+      - name: Ruff (formato)
+        run: ruff format --check .
+      - name: Mypy (núcleo)
+        run: mypy
+      - name: Bandit
+        run: bandit -r forensic_core app -c pyproject.toml -q
+      - name: Contrato de imports
+        run: lint-imports importlinter.ini --no-logo
+
+  tests:
+    name: pytest (${{ matrix.os }} · Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar proyecto y herramientas
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[cli,dev]"
+      - name: Verificar corpus sintético reproducible
+        run: python tools/gen_fixtures.py --out-dir tests/fixtures/corpus
+      - name: pytest
+        run: pytest -m "not ui and not perf and not build"
+      - name: Subir cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.os }}-${{ matrix.python }}
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  security:
+    name: Seguridad y SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar proyecto y herramientas
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[cli,dev]"
+      - name: Auditar dependencias instaladas
+        run: pip-audit --progress-spinner off
+      - name: Auditar lockfile de referencia
+        run: pip-audit -r requirements.lock --progress-spinner off
+        continue-on-error: true
+      - name: Generar SBOM CycloneDX
+        run: python tools/generate_sbom.py -o sbom.json
+      - name: Subir SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-cyclonedx
+          path: sbom.json
+
+  build-smoke:
+    name: Build PyInstaller (smoke)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Instalar proyecto, escritorio y PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[desktop,build]"
+      - name: Validar entorno de build
+        run: python tools/build.py --check
+      - name: Compilar ejecutable
+        run: python tools/build.py
+      - name: Verificar artefacto
+        run: test -x dist/ForensicSuiteSOC/ForensicSuiteSOC
+      - name: Subir ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: ForensicSuiteSOC-linux
+          path: dist/ForensicSuiteSOC/

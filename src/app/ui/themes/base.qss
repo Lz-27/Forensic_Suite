@@ -1,0 +1,789 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   FORENSIC SUITE SOC — HOJA DE ESTILO MAESTRA
+   Un solo sistema, tres paletas. {{token}} se resuelve en theme_manager.py
+   desde app/ui/themes/tokens.py.
+   Identidad: instrumento de laboratorio forense — grafito, verdigris, ámbar.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Base ────────────────────────────────────────────────────────────────── */
+QMainWindow, QDialog {
+    background-color: {{bg}};
+    color: {{text}};
+}
+
+QWidget {
+    background-color: {{bg}};
+    color: {{text}};
+    selection-background-color: {{selection}};
+    selection-color: {{text}};
+}
+
+QToolTip {
+    background-color: {{surface_3}};
+    border: 1px solid {{line_strong}};
+    color: {{text}};
+    padding: 6px 9px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+QMenu {
+    background-color: {{surface_2}};
+    border: 1px solid {{line_strong}};
+    padding: 4px;
+}
+QMenu::item {
+    padding: 6px 22px 6px 12px;
+    color: {{text}};
+    border-radius: 3px;
+}
+QMenu::item:selected { background-color: {{surface_3}}; color: {{accent}}; }
+
+/* ─── Login: consola de ingesta ───────────────────────────────────────────── */
+#loginSplit { background-color: {{bg}}; }
+
+#loginBrand {
+    background-color: {{bg_alt}};
+    border-right: 1px solid {{line}};
+}
+
+#brandWordmark {
+    color: {{text}};
+    letter-spacing: 2px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 46px;
+    font-weight: 600;
+}
+
+#brandWordmarkAccent {
+    color: {{accent}};
+    letter-spacing: 2px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 46px;
+    font-weight: 600;
+}
+
+#brandStatement {
+    color: {{text_2}};
+    font-size: 13px;
+}
+
+#brandMeta {
+    color: {{text_3}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 11px;
+}
+
+#brandRule { background-color: {{line_strong}}; }
+
+#loginPanel { background-color: {{surface}}; }
+
+#loginCard {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+}
+
+#loginTitle {
+    color: {{text}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#loginSubtitle {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#fieldLabel {
+    color: {{text_2}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#loginInput {
+    background-color: {{bg_alt}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+    color: {{text}};
+    padding: 10px 12px;
+    font-size: 13px;
+    min-height: 22px;
+}
+
+#loginInput:hover { border-color: {{line_strong}}; }
+#loginInput:focus { border-color: {{accent}}; background-color: {{surface_2}}; }
+#loginInput:disabled { color: {{text_3}}; }
+
+#loginError {
+    background-color: {{danger_soft}};
+    border: 1px solid {{danger_dim}};
+    border-radius: 4px;
+    color: {{danger}};
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#loginFooter {
+    color: {{text_3}};
+    font-size: 11px;
+}
+
+#loginStatusDot { color: {{accent}}; }
+
+/* ─── Shell: cabecera ─────────────────────────────────────────────────────── */
+#headerWidget {
+    background-color: {{surface}};
+    border-bottom: 1px solid {{line}};
+}
+
+#appTitle {
+    color: {{text}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#appSubtitle {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#headerDivider {
+    background-color: {{line}};
+    min-width: 1px;
+    max-width: 1px;
+}
+
+#userBadge {
+    background-color: {{surface_2}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+    color: {{text}};
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+#userRole {
+    color: {{text_3}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+#batchChip {
+    background-color: {{surface_2}};
+    border: 1px solid {{line}};
+    border-radius: 3px;
+    color: {{text_2}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 11px;
+    padding: 5px 9px;
+}
+
+#batchChip[active="true"] {
+    border-color: {{accent_dim}};
+    color: {{accent}};
+    background-color: {{accent_soft}};
+}
+
+/* ─── Shell: barra lateral ────────────────────────────────────────────────── */
+#sidebarWidget {
+    background-color: {{bg_alt}};
+    border-right: 1px solid {{line}};
+}
+
+#sidebarCollapsed { background-color: {{bg_alt}}; }
+
+#navSectionLabel {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#sidebarNavBtn {
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid transparent;
+    border-radius: 3px;
+    color: {{text_2}};
+    font-size: 13px;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+#sidebarNavBtn:hover {
+    background-color: {{surface_2}};
+    color: {{text}};
+}
+
+#sidebarNavBtn[active="true"] {
+    background-color: {{accent_soft}};
+    border-left: 1px solid {{accent}};
+    color: {{accent}};
+    font-weight: 600;
+}
+
+#sidebarNavBtn[collapsed="true"] {
+    padding-left: 0px;
+    padding-right: 0px;
+    text-align: center;
+}
+
+#sidebarFooter {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+}
+
+#sidebarFooterLabel {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+#sidebarFooterValue {
+    color: {{text_2}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+#sidebarSeparator { background-color: {{line}}; }
+
+/* ─── Contenido y cabeceras de página ─────────────────────────────────────── */
+#contentArea { background-color: {{bg}}; }
+
+#pageTitle {
+    color: {{text}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+#pageDescription {
+    color: {{text_2}};
+    font-size: 12px;
+}
+
+#pageBreadcrumb {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+#pageHeaderRule { background-color: {{line}}; }
+
+#sectionTitle {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding-bottom: 2px;
+}
+
+/* ─── Paneles ─────────────────────────────────────────────────────────────── */
+#panel {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+}
+
+#panelHeader {
+    border-bottom: 1px solid {{line}};
+}
+
+#panelTitle {
+    color: {{text}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#panelMeta {
+    color: {{text_3}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+#panelRule { background-color: {{line}}; }
+
+#well {
+    background-color: {{bg_alt}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+}
+
+#wellLabel {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#wellValue {
+    color: {{text}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 11px;
+}
+
+/* ─── Franja de métricas (no cuatro tarjetas idénticas) ───────────────────── */
+#metricStrip {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+}
+
+#metricCell {
+    background-color: transparent;
+    border: none;
+    border-left: 1px solid {{line}};
+}
+
+#metricCellFirst {
+    background-color: transparent;
+    border: none;
+}
+
+#metricCell:hover { background-color: {{surface_2}}; }
+
+#metricLabel {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+#metricValue {
+    color: {{text}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+#metricValueCritical { color: {{danger}}; font-family: "Bahnschrift", sans-serif; font-size: 30px; font-weight: 600; }
+#metricValueSuccess  { color: {{accent}}; font-family: "Bahnschrift", sans-serif; font-size: 30px; font-weight: 600; }
+#metricValueWarning  { color: {{amber}};  font-family: "Bahnschrift", sans-serif; font-size: 30px; font-weight: 600; }
+
+#metricMeta {
+    color: {{text_3}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+
+/* Compatibilidad con KPICard existente */
+#kpiCard {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+}
+#kpiCard:hover { border-color: {{line_strong}}; background-color: {{surface_2}}; }
+#kpiValue { color: {{text}}; font-family: "Bahnschrift", sans-serif; font-size: 28px; font-weight: 600; }
+#kpiLabel { color: {{text_3}}; font-family: "Bahnschrift", sans-serif; font-size: 10px; font-weight: 600; }
+#kpiIcon { color: {{text_2}}; }
+#kpiCardCritical #kpiValue { color: {{danger}}; }
+#kpiCardWarning  #kpiValue { color: {{amber}}; }
+#kpiCardSuccess  #kpiValue { color: {{accent}}; }
+
+/* ─── Tablas ──────────────────────────────────────────────────────────────── */
+QTableWidget, QTableView {
+    background-color: {{surface}};
+    alternate-background-color: {{surface_2}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+    gridline-color: {{line}};
+    selection-background-color: {{selection}};
+    selection-color: {{text}};
+    outline: none;
+}
+
+QHeaderView::section {
+    background-color: {{bg_alt}};
+    color: {{text_3}};
+    border: none;
+    border-bottom: 1px solid {{line_strong}};
+    border-right: 1px solid {{line}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 9px 10px;
+}
+
+QHeaderView::section:last { border-right: none; }
+
+QTableCornerButton::section {
+    background-color: {{bg_alt}};
+    border: none;
+    border-bottom: 1px solid {{line_strong}};
+}
+
+QTableWidget::item, QTableView::item {
+    padding: 7px 10px;
+    border: none;
+    color: {{text}};
+}
+
+QTableWidget::item:hover, QTableView::item:hover {
+    background-color: {{surface_3}};
+}
+
+/* ─── Inputs ──────────────────────────────────────────────────────────────── */
+QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox {
+    background-color: {{bg_alt}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+    color: {{text}};
+    padding: 8px 11px;
+    font-size: 13px;
+    selection-background-color: {{selection}};
+}
+
+QLineEdit:hover, QTextEdit:hover, QPlainTextEdit:hover { border-color: {{line_strong}}; }
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus {
+    border-color: {{accent}};
+    background-color: {{surface_2}};
+}
+QLineEdit:disabled, QTextEdit:disabled { color: {{text_3}}; border-color: {{line}}; }
+
+/* ─── Botones ─────────────────────────────────────────────────────────────── */
+QPushButton {
+    background-color: transparent;
+    border: 1px solid {{line_strong}};
+    border-radius: 4px;
+    color: {{text}};
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    min-height: 18px;
+}
+
+QPushButton:hover {
+    background-color: {{surface_2}};
+    border-color: {{accent_dim}};
+    color: {{text}};
+}
+
+QPushButton:pressed { background-color: {{surface_3}}; }
+
+QPushButton:disabled {
+    background-color: transparent;
+    border-color: {{line}};
+    color: {{text_3}};
+}
+
+QPushButton#primaryBtn {
+    background-color: {{accent}};
+    border: 1px solid {{accent}};
+    color: {{accent_ink}};
+    font-family: "Bahnschrift", sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+QPushButton#primaryBtn:hover {
+    background-color: {{accent_hover}};
+    border-color: {{accent_hover}};
+}
+QPushButton#primaryBtn:pressed { background-color: {{accent_dim}}; border-color: {{accent_dim}}; }
+QPushButton#primaryBtn:disabled {
+    background-color: {{surface_3}};
+    border-color: {{surface_3}};
+    color: {{text_3}};
+}
+
+QPushButton#dangerBtn {
+    background-color: transparent;
+    border: 1px solid {{danger_dim}};
+    color: {{danger}};
+}
+QPushButton#dangerBtn:hover {
+    background-color: {{danger_soft}};
+    border-color: {{danger}};
+}
+QPushButton#dangerBtn:disabled {
+    background-color: transparent;
+    border-color: {{line}};
+    color: {{text_3}};
+}
+
+QPushButton#successBtn {
+    background-color: transparent;
+    border: 1px solid {{accent_dim}};
+    color: {{accent}};
+}
+QPushButton#successBtn:hover { background-color: {{accent_soft}}; border-color: {{accent}}; }
+QPushButton#successBtn:disabled {
+    background-color: transparent;
+    border-color: {{line}};
+    color: {{text_3}};
+}
+
+QPushButton#ghostBtn {
+    background-color: transparent;
+    border: 1px solid transparent;
+    color: {{text_2}};
+    padding: 6px 9px;
+}
+QPushButton#ghostBtn:hover { background-color: {{surface_2}}; border-color: {{line}}; color: {{text}}; }
+
+QPushButton#iconBtn {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0px;
+}
+QPushButton#iconBtn:hover { background-color: {{surface_2}}; border-color: {{line}}; }
+QPushButton#iconBtn:pressed { background-color: {{surface_3}}; }
+QPushButton#iconBtn:checked { background-color: {{accent_soft}}; border-color: {{accent_dim}}; }
+
+QPushButton#linkBtn {
+    background-color: transparent;
+    border: none;
+    color: {{accent}};
+    padding: 0px;
+    font-weight: 600;
+    text-align: left;
+}
+QPushButton#linkBtn:hover { color: {{accent_hover}}; text-decoration: underline; }
+
+/* ─── ComboBox ────────────────────────────────────────────────────────────── */
+QComboBox {
+    background-color: {{bg_alt}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+    color: {{text}};
+    padding: 7px 10px;
+    min-width: 110px;
+}
+
+QComboBox:hover { border-color: {{line_strong}}; }
+QComboBox:focus { border-color: {{accent}}; }
+QComboBox:disabled { color: {{text_3}}; }
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: {{surface_2}};
+    border: 1px solid {{line_strong}};
+    selection-background-color: {{surface_3}};
+    selection-color: {{accent}};
+    color: {{text}};
+    padding: 3px;
+    outline: none;
+}
+
+/* ─── Scrollbars ──────────────────────────────────────────────────────────── */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: {{line_strong}};
+    border-radius: 3px;
+    min-height: 32px;
+}
+QScrollBar::handle:vertical:hover { background: {{accent_dim}}; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 2px;
+}
+QScrollBar::handle:horizontal {
+    background: {{line_strong}};
+    border-radius: 3px;
+    min-width: 32px;
+}
+QScrollBar::handle:horizontal:hover { background: {{accent_dim}}; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }
+
+/* ─── Progreso ────────────────────────────────────────────────────────────── */
+QProgressBar {
+    background-color: {{surface_3}};
+    border: none;
+    border-radius: 2px;
+    color: transparent;
+    height: 6px;
+    text-align: center;
+}
+QProgressBar::chunk {
+    background-color: {{accent}};
+    border-radius: 2px;
+}
+
+/* ─── Tabs ────────────────────────────────────────────────────────────────── */
+QTabWidget::pane {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 0px 6px 6px 6px;
+    top: -1px;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: {{text_3}};
+    padding: 9px 16px;
+    margin-right: 4px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+QTabBar::tab:selected {
+    color: {{accent}};
+    border-bottom: 2px solid {{accent}};
+    font-weight: 600;
+}
+
+QTabBar::tab:hover:!selected { color: {{text}}; border-bottom-color: {{line_strong}}; }
+
+/* ─── Splitter ────────────────────────────────────────────────────────────── */
+QSplitter::handle { background-color: {{line}}; }
+QSplitter::handle:horizontal { width: 1px; }
+QSplitter::handle:vertical { height: 1px; }
+
+/* ─── GroupBox ────────────────────────────────────────────────────────────── */
+QGroupBox {
+    background-color: {{surface}};
+    border: 1px solid {{line}};
+    border-radius: 6px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 16px;
+    padding: 14px 12px 12px 12px;
+    color: {{text_2}};
+}
+
+QGroupBox::title {
+    color: {{text_2}};
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 12px;
+    padding: 0 6px;
+    background-color: {{surface}};
+}
+
+/* ─── Checkbox / Radio ────────────────────────────────────────────────────── */
+QCheckBox, QRadioButton {
+    color: {{text}};
+    spacing: 9px;
+    font-size: 13px;
+}
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 15px;
+    height: 15px;
+    border: 1px solid {{line_strong}};
+    border-radius: 3px;
+    background-color: {{bg_alt}};
+}
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:hover, QRadioButton::indicator:hover { border-color: {{accent}}; }
+QCheckBox::indicator:checked, QRadioButton::indicator:checked {
+    background-color: {{accent}};
+    border-color: {{accent}};
+}
+
+/* ─── Badges de severidad ─────────────────────────────────────────────────── */
+#badgeCritical, #badgeHigh, #badgeMedium, #badgeLow {
+    letter-spacing: 1px;
+    border-radius: 3px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+}
+#badgeCritical { background-color: {{danger_soft}}; border: 1px solid {{danger_dim}}; color: {{danger}}; }
+#badgeHigh     { background-color: {{amber_soft}};  border: 1px solid {{amber_dim}};  color: {{amber}}; }
+#badgeMedium   { background-color: {{amber_soft}};  border: 1px solid {{amber_dim}};  color: {{amber}}; }
+#badgeLow      { background-color: {{accent_soft}}; border: 1px solid {{accent_dim}}; color: {{accent}}; }
+
+/* ─── Consola de logs ─────────────────────────────────────────────────────── */
+#logConsole {
+    background-color: {{log_bg}};
+    border: 1px solid {{line}};
+    border-radius: 4px;
+    color: {{log_text}};
+    font-family: "Cascadia Mono", "Consolas", monospace;
+    font-size: 12px;
+    padding: 10px;
+    selection-background-color: {{selection}};
+}
+
+/* ─── Barra de estado ─────────────────────────────────────────────────────── */
+QStatusBar {
+    background-color: {{bg_alt}};
+    border-top: 1px solid {{line}};
+    color: {{text_3}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 10px;
+}
+QStatusBar::item { border: none; }
+
+/* ─── Estados vacíos ──────────────────────────────────────────────────────── */
+#emptyState {
+    background-color: transparent;
+    border: none;
+}
+#emptyTitle {
+    color: {{text}};
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+#emptyBody {
+    color: {{text_2}};
+    font-size: 12px;
+}
+
+/* ─── Utilidades ──────────────────────────────────────────────────────────── */
+#microLabel {
+    color: {{text_3}};
+    letter-spacing: 1px;
+    font-family: "Bahnschrift", sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+}
+#monoText {
+    color: {{text_2}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 11px;
+}
+#accentText { color: {{accent}}; }
+#stepNumber {
+    color: {{accent}};
+    font-family: "Cascadia Mono", monospace;
+    font-size: 11px;
+}
+#statusBatch { color: {{text_3}}; }
+#dangerText { color: {{danger}}; }
+#warningText { color: {{amber}}; }
+#mutedText { color: {{text_2}}; }
+#hairline { background-color: {{line}}; }
+
+QLabel { color: {{text}}; background: transparent; }

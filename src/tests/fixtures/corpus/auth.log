@@ -1,0 +1,27 @@
+Jan  1 00:00:00 web01 sshd[4000]: Failed password for invalid user admin from 203.0.113.45 port 45000 ssh2
+Jan  1 00:00:03 web01 sshd[4001]: Failed password for invalid user admin from 203.0.113.45 port 45001 ssh2
+Jan  1 00:00:06 web01 sshd[4002]: Failed password for invalid user admin from 203.0.113.45 port 45002 ssh2
+Jan  1 00:00:09 web01 sshd[4003]: Failed password for invalid user admin from 203.0.113.45 port 45003 ssh2
+Jan  1 00:00:12 web01 sshd[4004]: Failed password for invalid user admin from 203.0.113.45 port 45004 ssh2
+Jan  1 00:00:15 web01 sshd[4005]: Failed password for invalid user admin from 203.0.113.45 port 45005 ssh2
+Jan  1 00:00:18 web01 sshd[4006]: Failed password for invalid user admin from 203.0.113.45 port 45006 ssh2
+Jan  1 00:00:21 web01 sshd[4007]: Failed password for invalid user admin from 203.0.113.45 port 45007 ssh2
+Jan  1 00:00:24 web01 sshd[4008]: Failed password for invalid user admin from 203.0.113.45 port 45008 ssh2
+Jan  1 00:00:27 web01 sshd[4009]: Failed password for invalid user admin from 203.0.113.45 port 45009 ssh2
+Jan  1 00:00:30 web01 sshd[4010]: Failed password for invalid user admin from 203.0.113.45 port 45010 ssh2
+Jan  1 00:00:33 web01 sshd[4011]: Failed password for invalid user admin from 203.0.113.45 port 45011 ssh2
+Jan  1 00:00:36 web01 sshd[4012]: Failed password for invalid user admin from 203.0.113.45 port 45012 ssh2
+Jan  1 00:00:39 web01 sshd[4013]: Failed password for invalid user admin from 203.0.113.45 port 45013 ssh2
+Jan  1 00:00:42 web01 sshd[4014]: Failed password for invalid user admin from 203.0.113.45 port 45014 ssh2
+Jan  1 00:00:45 web01 sshd[4015]: Failed password for invalid user admin from 203.0.113.45 port 45015 ssh2
+Jan  1 00:00:48 web01 sshd[4016]: Failed password for invalid user admin from 203.0.113.45 port 45016 ssh2
+Jan  1 00:00:51 web01 sshd[4017]: Failed password for invalid user admin from 203.0.113.45 port 45017 ssh2
+Jan  1 00:00:54 web01 sshd[4018]: Failed password for invalid user admin from 203.0.113.45 port 45018 ssh2
+Jan  1 00:00:57 web01 sshd[4019]: Failed password for invalid user admin from 203.0.113.45 port 45019 ssh2
+Jan  1 00:01:15 web01 sshd[9999]: Accepted password for analyst from 198.51.100.10 port 55123 ssh2
+Jan  1 00:01:15 web01 sudo: analyst : TTY=pts/0 ; PWD=/home/analyst ; USER=root ; COMMAND=/usr/bin/apt update
+Jan  1 00:05:00 web01 sshd[5000]: Accepted publickey for monitor from 192.0.2.20 port 60000 ssh2
+Jan  1 00:06:00 web01 sshd[5001]: Accepted publickey for monitor from 192.0.2.21 port 60001 ssh2
+Jan  1 00:07:00 web01 sshd[5002]: Accepted publickey for monitor from 192.0.2.22 port 60002 ssh2
+Jan  1 00:08:00 web01 sshd[5003]: Accepted publickey for backup from 192.0.2.23 port 60003 ssh2
+Jan  1 00:09:00 web01 sshd[5004]: Accepted publickey for monitor from 192.0.2.24 port 60004 ssh2
