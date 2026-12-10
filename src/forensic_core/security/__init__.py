@@ -31,6 +31,16 @@ from forensic_core.security.policy import (
     register_failure,
     register_success,
 )
+from forensic_core.security.totp import (
+    EnrollmentResult,
+    RecoveryCodeSet,
+    SecretBox,
+    TotpConfig,
+    TotpManager,
+    TotpVerification,
+    generate_recovery_codes,
+    hash_recovery_codes,
+)
 
 __all__ = [
     "AuthService",
@@ -38,6 +48,7 @@ __all__ = [
     "AuthenticationResult",
     "CredentialRecord",
     "CredentialRepository",
+    "EnrollmentResult",
     "LockoutDecision",
     "LockoutPolicy",
     "LockoutState",
@@ -46,11 +57,18 @@ __all__ = [
     "PasswordError",
     "PasswordHasher",
     "PasswordPolicy",
+    "RecoveryCodeSet",
+    "SecretBox",
     "SecurityEventRecord",
+    "TotpConfig",
+    "TotpManager",
+    "TotpVerification",
     "VerificationResult",
     "evaluate_lockout",
+    "generate_recovery_codes",
     "generate_temporary_password",
     "hash_password",
+    "hash_recovery_codes",
     "identify_algorithm",
     "legacy_hash",
     "needs_rehash",
