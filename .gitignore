@@ -69,3 +69,12 @@ evidencias/
 
 # Configuración local de agentes/herramientas
 .agents/
+skills-lock.json
+
+# Documentos de planificación y material no-código
+PLAN_TECNICO_FORENSIC_SUITE_PRO.md
+ROADMAP_FORENSIC_SUITE_PRO.md
+plan_implementacion.md
+eventos*.txt
+*.pdf
+*.ipynb
