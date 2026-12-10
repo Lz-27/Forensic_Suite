@@ -50,9 +50,12 @@ def test_architecture_files_exist(project_root: Path) -> None:
     assert (project_root / "forensic_core" / "py.typed").is_file()
 
 
-def test_packaged_baseline_matches_source_of_truth(project_root: Path) -> None:
-    source = project_root / "migrations" / "0001_baseline.sql"
-    packaged = (
-        project_root / "forensic_core" / "storage" / "migrations" / "sql" / "0001_baseline.sql"
-    )
-    assert source.read_bytes() == packaged.read_bytes()
+def test_packaged_migrations_match_source_of_truth(project_root: Path) -> None:
+    source_dir = project_root / "migrations"
+    packaged_dir = project_root / "forensic_core" / "storage" / "migrations" / "sql"
+    sources = sorted(source_dir.glob("*.sql"))
+    assert sources, "No se encontraron migraciones fuente"
+    for source in sources:
+        packaged = packaged_dir / source.name
+        assert packaged.is_file(), f"Falta la migración empaquetada {source.name}"
+        assert source.read_bytes() == packaged.read_bytes(), source.name
