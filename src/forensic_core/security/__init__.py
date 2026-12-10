@@ -1,5 +1,13 @@
 """Criptografía, KDF, hash chain y gestión de claves (F1)."""
 
+from forensic_core.security.auth_service import (
+    AuthenticationResult,
+    AuthService,
+    AuthStatus,
+    CredentialRecord,
+    CredentialRepository,
+    SecurityEventRecord,
+)
 from forensic_core.security.passwords import (
     PasswordAlgorithm,
     PasswordError,
@@ -25,6 +33,11 @@ from forensic_core.security.policy import (
 )
 
 __all__ = [
+    "AuthService",
+    "AuthStatus",
+    "AuthenticationResult",
+    "CredentialRecord",
+    "CredentialRepository",
     "LockoutDecision",
     "LockoutPolicy",
     "LockoutState",
@@ -33,6 +46,7 @@ __all__ = [
     "PasswordError",
     "PasswordHasher",
     "PasswordPolicy",
+    "SecurityEventRecord",
     "VerificationResult",
     "evaluate_lockout",
     "generate_temporary_password",
