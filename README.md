@@ -1,10 +1,12 @@
 # 🛡️ Forensic Suite SOC — Desktop Forensic Workstation
 
-<img width="1423" height="926" alt="Captura de pantalla 2026-12-11 002855" src="https://github.com/user-attachments/assets/d233f461-5956-4a5b-8fba-a7b005186be1" />
 **Suite Forense y Analizador Defensivo de Escritorio**  
 Desarrollado con Python 3.11+ y PyQt6 — Arquitectura Clean + MVVM + Repository
 
 Esta aplicación es una estación de trabajo diseñada para analistas de centros de operaciones de seguridad (SOC) e investigadores forenses, permitiéndoles escanear, analizar y reportar sobre evidencias digitales, extrayendo indicadores de compromiso y detectando anomalías o posibles ataques a través de reglas SIEM integradas.
+
+<img width="1423" height="926" alt="Captura de pantalla 2026-12-11 002855" src="https://github.com/user-attachments/assets/d233f461-5956-4a5b-8fba-a7b005186be1" />
+
 
 ---
 
