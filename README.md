@@ -1,7 +1,6 @@
 # 🛡️ Forensic Suite SOC — Desktop Forensic Workstation
 
-https://github.com/Lz-27/Forensic_Suite/issues/5#issue-6937737032
-
+<img width="1423" height="926" alt="Captura de pantalla 2026-12-11 002855" src="https://github.com/user-attachments/assets/d233f461-5956-4a5b-8fba-a7b005186be1" />
 **Suite Forense y Analizador Defensivo de Escritorio**  
 Desarrollado con Python 3.11+ y PyQt6 — Arquitectura Clean + MVVM + Repository
 
