@@ -47,8 +47,8 @@ class AuthStatus(StrEnum):
     INVALID_CREDENTIALS = "invalid-credentials"
     LOCKED = "locked"
     INACTIVE = "inactive"
-    PASSWORD_CHANGE_REQUIRED = "password-change-required"
-    WEAK_PASSWORD = "weak-password"
+    PASSWORD_CHANGE_REQUIRED = "password-change-required"  # nosec B105
+    WEAK_PASSWORD = "weak-password"  # nosec B105
     ERROR = "error"
 
 

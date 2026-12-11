@@ -22,7 +22,7 @@ logger = get_logger("database")
 #: nunca es fija: se toma de ``FORENSIC_BOOTSTRAP_ADMIN_PASSWORD`` o se genera
 #: aleatoria y se muestra una única vez en el log de inicialización.
 BOOTSTRAP_USERNAME = "admin"
-BOOTSTRAP_PASSWORD_ENV = "FORENSIC_BOOTSTRAP_ADMIN_PASSWORD"
+BOOTSTRAP_PASSWORD_ENV = "FORENSIC_BOOTSTRAP_ADMIN_PASSWORD"  # nosec B105
 BOOTSTRAP_MIN_LENGTH = 12
 
 
