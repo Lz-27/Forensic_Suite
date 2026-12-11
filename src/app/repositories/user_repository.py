@@ -5,9 +5,17 @@ Forensic Suite SOC — Repositorios: Usuario y Auditoría
 
 from __future__ import annotations
 
-import hashlib
 import json
 from datetime import datetime
+
+from forensic_core.security.passwords import (
+    PasswordAlgorithm,
+    hash_password,
+    identify_algorithm,
+    needs_rehash,
+    verify_legacy,
+    verify_password,
+)
 
 from app.core.constants import Role
 from app.core.logger import get_logger
@@ -17,8 +25,35 @@ from app.repositories.database import db_manager
 logger = get_logger("repositories.user")
 
 
-def _hash_password(password: str, salt: str) -> str:
-    return hashlib.sha256(f"{salt}{password}{salt}".encode()).hexdigest()
+def verify_stored_password(password: str, password_hash: str, salt: str) -> tuple[bool, bool]:
+    """Verifica un hash Argon2id/bcrypt y, si no, el legado SHA-256.
+
+    Devuelve ``(válida, requiere_rehash)``. Un hash legado correcto siempre
+    requiere rehash para dejar de depender del esquema v1. Un hash corrupto o
+    desconocido nunca lanza: se considera inválido.
+    """
+
+    try:
+        result = verify_password(password, password_hash)
+    except ValueError:
+        result = None
+    if result is not None and result.valid:
+        return True, result.needs_rehash
+    if (
+        salt
+        and identify_algorithm(password_hash) is PasswordAlgorithm.UNKNOWN
+        and verify_legacy(password, salt, password_hash)
+    ):
+        return True, True
+    return False, False
+
+
+def needs_password_rehash(password_hash: str) -> bool:
+    """Indica si el hash almacenado todavía no es Argon2id."""
+
+    return identify_algorithm(password_hash) is not PasswordAlgorithm.ARGON2ID or needs_rehash(
+        password_hash
+    )
 
 
 class UserRepository:
@@ -48,15 +83,40 @@ class UserRepository:
 
     def verify_password(self, user: UserModel, password: str) -> bool:
         """Verifica si la contraseña coincide con el hash almacenado."""
-        computed = _hash_password(password, user.salt)
-        return computed == user.password_hash
+        valid, _ = verify_stored_password(password, user.password_hash, user.salt)
+        return valid
 
     def authenticate(self, username: str, password: str) -> UserModel | None:
-        """Autentica y retorna usuario o None si falla."""
+        """Autentica y retorna usuario o None si falla.
+
+        Si la contraseña es correcta pero el hash es legado (o está obsoleto),
+        se reescribe con Argon2id sin intervención del usuario.
+        """
         user = self.find_by_username(username)
-        if user and self.verify_password(user, password):
-            return user
-        return None
+        if user is None:
+            return None
+        valid, rehash = verify_stored_password(password, user.password_hash, user.salt)
+        if not valid:
+            return None
+        if rehash:
+            try:
+                new_hash = hash_password(password)
+            except ValueError:
+                logger.warning("No se pudo rehashear la contrasena del usuario %s", user.username)
+            else:
+                self.update_password_hash(user.id, new_hash)
+                user.password_hash = new_hash
+                user.salt = ""
+                logger.info("Hash de contrasena actualizado a Argon2id: %s", user.username)
+        return user
+
+    def update_password_hash(self, user_id: int, password_hash: str, salt: str = "") -> None:
+        """Persiste un hash autocontenido; ``salt`` se vacía para Argon2id/bcrypt."""
+        with db_manager.get_connection() as conn:
+            conn.execute(
+                "UPDATE usuarios SET password_hash = ?, salt = ? WHERE id = ?",
+                (password_hash, salt, user_id),
+            )
 
     def get_all(self) -> list[UserModel]:
         with db_manager.get_connection() as conn:
