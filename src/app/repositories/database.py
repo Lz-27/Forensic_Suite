@@ -6,7 +6,6 @@ Gestiona la creación de tablas SQLite, migraciones y datos iniciales.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import os
 import sqlite3
@@ -18,6 +17,34 @@ from app.core.constants import Role
 from app.core.logger import get_logger
 
 logger = get_logger("database")
+
+#: Usuario de bootstrap creado una sola vez en una base nueva. La contraseña
+#: nunca es fija: se toma de ``FORENSIC_BOOTSTRAP_ADMIN_PASSWORD`` o se genera
+#: aleatoria y se muestra una única vez en el log de inicialización.
+BOOTSTRAP_USERNAME = "admin"
+BOOTSTRAP_PASSWORD_ENV = "FORENSIC_BOOTSTRAP_ADMIN_PASSWORD"
+BOOTSTRAP_MIN_LENGTH = 12
+
+
+def bootstrap_admin_password() -> str:
+    """Devuelve la contraseña de bootstrap sin credenciales por defecto.
+
+    Prioriza la variable de entorno (útil en despliegues automatizados) y, si
+    no existe, genera una contraseña temporal fuerte. Un valor demasiado corto
+    se rechaza para no reintroducir credenciales débiles.
+    """
+
+    provided = os.environ.get(BOOTSTRAP_PASSWORD_ENV, "").strip()
+    if provided:
+        if len(provided) < BOOTSTRAP_MIN_LENGTH:
+            raise ValueError(
+                f"{BOOTSTRAP_PASSWORD_ENV} debe tener al menos {BOOTSTRAP_MIN_LENGTH} caracteres."
+            )
+        return provided
+    from forensic_core.security.passwords import generate_temporary_password
+
+    return generate_temporary_password(20)
+
 
 # ─── DDL de Tablas ────────────────────────────────────────────────────────────
 
@@ -116,16 +143,6 @@ CREATE INDEX IF NOT EXISTS idx_archivos_lote ON archivos_inventario(lote_id);
 """
 
 
-def _hash_password(password: str, salt: str) -> str:
-    """Genera hash SHA-256 de contraseña con salt."""
-    return hashlib.sha256(f"{salt}{password}{salt}".encode()).hexdigest()
-
-
-def _generate_salt() -> str:
-    """Genera salt aleatorio de 32 bytes."""
-    return os.urandom(32).hex()
-
-
 # ─── Gestor de Conexión ───────────────────────────────────────────────────────
 
 
@@ -169,32 +186,41 @@ class DatabaseManager:
         logger.info(f"Base de datos inicializada en: {self.db_path}")
 
     def _seed_data(self) -> None:
-        """Inserta datos iniciales: roles y usuario administrador."""
+        """Crea roles, tema inicial y un único admin de bootstrap.
+
+        No existen credenciales por defecto: la contraseña se genera aleatoria
+        o se inyecta por entorno y solo se muestra una vez.
+        """
+
         roles = [
             (Role.ADMIN.value, json.dumps({"scan": True, "export": True, "admin": True})),
             (Role.ANALYST.value, json.dumps({"scan": True, "export": True, "admin": False})),
             (Role.AUDITOR.value, json.dumps({"scan": False, "export": False, "admin": False})),
         ]
+        from forensic_core.security.passwords import hash_password
+
+        password = bootstrap_admin_password()
         with self.get_connection() as conn:
             conn.executemany("INSERT OR IGNORE INTO roles (nombre, permisos) VALUES (?, ?)", roles)
-            # Obtener rol admin
             row = conn.execute(
                 "SELECT id FROM roles WHERE nombre = ?", (Role.ADMIN.value,)
             ).fetchone()
             admin_role_id = row[0]
 
-            # Usuario por defecto: 61035728 / 271714
-            salt = _generate_salt()
-            pwd_hash = _hash_password("271714", salt)
+            # Hash autocontenido (Argon2id); ``salt`` queda vacío por compatibilidad.
             conn.execute(
                 """INSERT OR IGNORE INTO usuarios
                    (username, password_hash, salt, rol_id, activo)
-                   VALUES (?, ?, ?, ?, 1)""",
-                ("61035728", pwd_hash, salt, admin_role_id),
+                   VALUES (?, ?, '', ?, 1)""",
+                (BOOTSTRAP_USERNAME, hash_password(password), admin_role_id),
             )
-            # Configuración de tema por defecto
             conn.execute("INSERT OR IGNORE INTO app_settings (key, value) VALUES ('theme', 'dark')")
-        logger.info("Seeder ejecutado: usuario admin creado (61035728/271714)")
+        logger.warning(
+            "Bootstrap creado: usuario=%s contrasena_temporal=%s "
+            "(cambiala tras el primer inicio de sesion)",
+            BOOTSTRAP_USERNAME,
+            password,
+        )
 
 
 # Instancia global
