@@ -218,7 +218,7 @@ class SqlitePageSource:
             ]
             clauses.append("(" + " OR ".join(matches) + ")")
             params.extend([like] * len(matches))
-        query = f"SELECT {projection} FROM {self._table}"
+        query = f"SELECT {projection} FROM {self._table}"  # nosec B608
         if clauses:
             query += " WHERE " + " AND ".join(clauses)
         return query + (f" {suffix}" if suffix else ""), params
