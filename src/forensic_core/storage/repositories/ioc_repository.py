@@ -15,11 +15,11 @@ from forensic_core.storage.repositories.mappers import (
 __all__ = ["IoCRepository"]
 
 _INSERT_SQL = (
-    f"INSERT INTO iocs ({', '.join(IOC_INSERT_COLUMNS)}) "
+    f"INSERT INTO iocs ({', '.join(IOC_INSERT_COLUMNS)}) "  # nosec B608
     f"VALUES ({', '.join('?' for _ in IOC_INSERT_COLUMNS)})"
 )
 _UPSERT_SQL = (
-    f"INSERT INTO iocs ({', '.join(IOC_INSERT_COLUMNS)}) "
+    f"INSERT INTO iocs ({', '.join(IOC_INSERT_COLUMNS)}) "  # nosec B608
     f"VALUES ({', '.join('?' for _ in IOC_INSERT_COLUMNS)}) "
     "ON CONFLICT(case_id, type, value_norm) DO UPDATE SET "
     "value = excluded.value, "

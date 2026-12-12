@@ -16,7 +16,7 @@ from forensic_core.storage.repositories.mappers import (
 __all__ = ["FindingRepository"]
 
 _INSERT_SQL = (
-    f"INSERT INTO findings ({', '.join(FINDING_INSERT_COLUMNS)}) "
+    f"INSERT INTO findings ({', '.join(FINDING_INSERT_COLUMNS)}) "  # nosec B608
     f"VALUES ({', '.join('?' for _ in FINDING_INSERT_COLUMNS)})"
 )
 _SELECT_SQL = "SELECT * FROM findings WHERE id = ?"

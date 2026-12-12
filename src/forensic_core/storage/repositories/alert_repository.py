@@ -17,7 +17,7 @@ from forensic_core.storage.repositories.mappers import (
 __all__ = ["AlertRepository"]
 
 _INSERT_SQL = (
-    f"INSERT INTO alerts ({', '.join(ALERT_INSERT_COLUMNS)}) "
+    f"INSERT INTO alerts ({', '.join(ALERT_INSERT_COLUMNS)}) "  # nosec B608
     f"VALUES ({', '.join('?' for _ in ALERT_INSERT_COLUMNS)})"
 )
 _SELECT_SQL = "SELECT * FROM alerts WHERE id = ?"

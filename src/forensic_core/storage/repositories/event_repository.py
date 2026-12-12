@@ -16,7 +16,7 @@ from forensic_core.storage.repositories.mappers import (
 __all__ = ["EventRepository"]
 
 _INSERT_SQL = (
-    f"INSERT INTO events ({', '.join(EVENT_INSERT_COLUMNS)}) "
+    f"INSERT INTO events ({', '.join(EVENT_INSERT_COLUMNS)}) "  # nosec B608
     f"VALUES ({', '.join('?' for _ in EVENT_INSERT_COLUMNS)})"
 )
 _SELECT_SQL = "SELECT * FROM events WHERE id = ?"
