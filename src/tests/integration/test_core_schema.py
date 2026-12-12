@@ -203,3 +203,79 @@ def test_evidence_is_unique_per_case_and_hash(tmp_path: Path, migrations_dir: Pa
             )
     finally:
         conn.close()
+
+
+def test_legacy_views_exist(tmp_path: Path, migrations_dir: Path) -> None:
+    db = _migrated_db(tmp_path, migrations_dir)
+    conn = _connect(db)
+    try:
+        views = {row[0] for row in conn.execute("SELECT name FROM sqlite_master WHERE type='view'")}
+    finally:
+        conn.close()
+
+    assert {
+        "v_legacy_lotes_analisis",
+        "v_legacy_archivos_inventario",
+        "v_legacy_eventos_alertas",
+        "v_legacy_indicadores_ioc",
+    } <= views
+
+
+def test_legacy_views_expose_core_rows(tmp_path: Path, migrations_dir: Path) -> None:
+    db = _migrated_db(tmp_path, migrations_dir)
+    conn = _connect(db)
+    try:
+        case_id, batch_id = _seed_case_graph(conn)
+        event_id = _insert_event(conn, case_id, batch_id, "Failed password")
+        conn.execute(
+            """
+            INSERT INTO evidence
+                (case_id, batch_id, original_path, filename, size_bytes, sha256, sha512)
+            VALUES (?, ?, 'auth.log', 'auth.log', 128, ?, ?)
+            """,
+            (case_id, batch_id, "a" * 64, "b" * 128),
+        )
+        conn.execute(
+            """
+            INSERT INTO alerts
+                (case_id, rule_id, event_id, severity, title, dedup_key, created_at, updated_at)
+            VALUES (?, 'r-1', ?, 'high', 'Fuerza bruta', 'd-1', '2026-01-01', '2026-01-01')
+            """,
+            (case_id, event_id),
+        )
+        conn.execute(
+            """
+            INSERT INTO iocs
+                (case_id, type, value, value_norm, first_seen, last_seen, count)
+            VALUES (?, 'ipv4', '10.0.0.5', '10.0.0.5', '2026-01-01', '2026-01-01', 2)
+            """,
+            (case_id,),
+        )
+        ioc_id = int(conn.execute("SELECT last_insert_rowid()").fetchone()[0])
+        conn.execute(
+            "INSERT INTO ioc_occurrences (ioc_id, event_id, line_no) VALUES (?, ?, 1)",
+            (ioc_id, event_id),
+        )
+        conn.commit()
+
+        batch_row = conn.execute(
+            "SELECT total_archivos, total_iocs, total_alertas FROM v_legacy_lotes_analisis"
+            " WHERE id = ?",
+            (batch_id,),
+        ).fetchone()
+        evidence_row = conn.execute(
+            "SELECT hash_sha256, lote_id FROM v_legacy_archivos_inventario"
+        ).fetchone()
+        alert_row = conn.execute(
+            "SELECT regla_id, archivo_id FROM v_legacy_eventos_alertas"
+        ).fetchone()
+        ioc_row = conn.execute("SELECT valor, frecuencia FROM v_legacy_indicadores_ioc").fetchone()
+    finally:
+        conn.close()
+
+    assert tuple(batch_row) == (1, 1, 1)
+    assert evidence_row["lote_id"] == batch_id
+    assert evidence_row["hash_sha256"] == "a" * 64
+    assert alert_row["regla_id"] == "r-1"
+    assert ioc_row["valor"] == "10.0.0.5"
+    assert ioc_row["frecuencia"] == 2
