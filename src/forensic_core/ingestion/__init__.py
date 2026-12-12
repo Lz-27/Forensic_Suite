@@ -1,5 +1,6 @@
-"""Ingesta universal: registry, sniffers, parsers y streaming (F3)."""
+"""Ingesta universal: registry, sniffers, parsers, streaming y normalización."""
 
+from forensic_core.ingestion.normalizer import EventNormalizer, parse_timestamp
 from forensic_core.ingestion.readers import (
     FileTooLargeError,
     LineRecord,
@@ -10,10 +11,12 @@ from forensic_core.ingestion.readers import (
 )
 
 __all__ = [
+    "EventNormalizer",
     "FileTooLargeError",
     "LineRecord",
     "ReadStats",
     "ReaderError",
     "StreamingLineReader",
     "detect_encoding",
+    "parse_timestamp",
 ]
