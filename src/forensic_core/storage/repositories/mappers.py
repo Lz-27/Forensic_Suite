@@ -8,15 +8,18 @@ ISO-8601 en UTC. Los mappers no tocan la base de datos: reciben una fila
 from __future__ import annotations
 
 import json
+import sqlite3
 from collections.abc import Mapping
 from datetime import datetime
-from typing import Any
+from typing import Any, TypeAlias
 
 from forensic_core.domain.alert import Alert
 from forensic_core.domain.case import Case
 from forensic_core.domain.event import Event
 from forensic_core.domain.finding import Finding
 from forensic_core.domain.ioc import IoC
+
+RowLike: TypeAlias = Mapping[str, Any] | sqlite3.Row
 
 __all__ = [
     "ALERT_COLUMNS",
@@ -25,6 +28,7 @@ __all__ = [
     "EVENT_COLUMNS",
     "FINDING_COLUMNS",
     "IOC_COLUMNS",
+    "RowLike",
     "alert_to_params",
     "case_to_params",
     "event_to_params",
@@ -186,7 +190,7 @@ def event_to_params(event: Event) -> tuple[Any, ...]:
     )
 
 
-def row_to_event(row: Mapping[str, Any]) -> Event:
+def row_to_event(row: RowLike) -> Event:
     data = dict(row)
     data["fields"] = _loads(data.pop("fields_json", None), {})
     data["rule_ids"] = _loads(data.pop("rule_ids", None), [])
@@ -212,7 +216,7 @@ def case_to_params(case: Case) -> tuple[Any, ...]:
     )
 
 
-def row_to_case(row: Mapping[str, Any]) -> Case:
+def row_to_case(row: RowLike) -> Case:
     return Case.model_validate(dict(row))
 
 
@@ -239,7 +243,7 @@ def alert_to_params(alert: Alert) -> tuple[Any, ...]:
     )
 
 
-def row_to_alert(row: Mapping[str, Any]) -> Alert:
+def row_to_alert(row: RowLike) -> Alert:
     data = dict(row)
     data["technique_ids"] = _loads(data.pop("technique_ids", None), [])
     return Alert.model_validate(data)
@@ -263,7 +267,7 @@ def finding_to_params(finding: Finding) -> tuple[Any, ...]:
     )
 
 
-def row_to_finding(row: Mapping[str, Any]) -> Finding:
+def row_to_finding(row: RowLike) -> Finding:
     return Finding.model_validate(dict(row))
 
 
@@ -286,7 +290,7 @@ def ioc_to_params(ioc: IoC) -> tuple[Any, ...]:
     )
 
 
-def row_to_ioc(row: Mapping[str, Any]) -> IoC:
+def row_to_ioc(row: RowLike) -> IoC:
     data = dict(row)
     data["sources"] = _loads(data.pop("sources_json", None), [])
     return IoC.model_validate(data)
