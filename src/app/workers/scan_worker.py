@@ -9,6 +9,13 @@ from __future__ import annotations
 from datetime import datetime
 from pathlib import Path
 
+from forensic_core.observability.events import (
+    EventBus,
+    OperationCompleted,
+    OperationFailed,
+    OperationStarted,
+    ProgressEvent,
+)
 from PyQt6.QtCore import QThread, pyqtSignal
 
 from app.core.constants import AnalysisStatus
@@ -25,6 +32,7 @@ from app.services.alert_engine import AlertEngine
 from app.services.file_scanner import FileScanner
 from app.services.hash_service import HashService
 from app.services.ioc_extractor import IoCExtractor
+from app.workers.progress_bridge import ProgressSignalBridge
 
 logger = get_logger("workers.scan")
 
@@ -47,11 +55,25 @@ class ScanWorker(QThread):
     completed = pyqtSignal(int)  # batch_id
     error = pyqtSignal(str)  # error message
 
-    def __init__(self, folder_path: Path, user_id: int, parent=None):
+    def __init__(
+        self,
+        folder_path: Path,
+        user_id: int,
+        parent=None,
+        *,
+        event_bus: EventBus | None = None,
+    ):
         super().__init__(parent)
         self.folder_path = folder_path
         self.user_id = user_id
         self._cancelled = False
+
+        # Bus de eventos del núcleo: la UI recibe el progreso mediante el puente
+        # Qt, sin que el pipeline conozca PyQt.
+        self.event_bus = event_bus or EventBus()
+        self.bridge = ProgressSignalBridge(self.event_bus)
+        self.bridge.progressChanged.connect(self._relay_progress)
+        self.finished.connect(self.bridge.close)
 
         # Servicios
         self.scanner = FileScanner()
@@ -65,6 +87,21 @@ class ScanWorker(QThread):
         self.ioc_repo = IoCRepository()
         self.alert_repo = AlertRepository()
         self.hash_repo = HashRepository()
+
+    def _relay_progress(self, current: int, total: int, message: str) -> None:
+        """Reemite el progreso en el hilo de la UI con la señal histórica."""
+
+        self.progress.emit(current, total, message)
+
+    def _publish_progress(self, current: int, total: int, message: str) -> None:
+        self.event_bus.publish(
+            ProgressEvent(
+                operation="scan",
+                current=current,
+                total=total,
+                message=message,
+            )
+        )
 
     def cancel(self) -> None:
         """Solicita cancelación del escaneo en curso."""
@@ -86,10 +123,24 @@ class ScanWorker(QThread):
             if total == 0:
                 self.log_message.emit("⚠ No se encontraron archivos en la carpeta", "WARN")
                 self.batch_repo.update_stats(batch_id, 0, 0, 0, AnalysisStatus.COMPLETED)
+                self.event_bus.publish(
+                    OperationCompleted(
+                        operation="scan",
+                        result=batch_id,
+                        message="Sin archivos para analizar",
+                    )
+                )
                 self.completed.emit(batch_id)
                 return
 
             self.log_message.emit(f"Encontrados {total} archivos para analizar", "INFO")
+            self.event_bus.publish(
+                OperationStarted(
+                    operation="scan",
+                    total=total,
+                    message=f"Analizando {total} archivos",
+                )
+            )
 
             all_iocs = []
             all_alerts = []
@@ -101,6 +152,13 @@ class ScanWorker(QThread):
                     self.log_message.emit("⚠ Escaneo cancelado por el usuario", "WARN")
                     self.batch_repo.update_stats(
                         batch_id, idx, len(all_iocs), len(all_alerts), AnalysisStatus.FAILED
+                    )
+                    self.event_bus.publish(
+                        OperationFailed(
+                            operation="scan",
+                            error="cancelled",
+                            message="Escaneo cancelado por el usuario",
+                        )
                     )
                     return
 
@@ -154,7 +212,7 @@ class ScanWorker(QThread):
 
                 # Emitir progreso
                 msg = f"[{idx}/{total}] {file_inv.filename}"
-                self.progress.emit(idx, total, msg)
+                self._publish_progress(idx, total, msg)
                 self.file_scanned.emit(file_inv.filename)
 
                 if idx % 10 == 0 or idx == total:
@@ -173,8 +231,23 @@ class ScanWorker(QThread):
                 f"{len(all_iocs)} IoCs, {len(all_alerts)} alertas",
                 "INFO",
             )
+            self.event_bus.publish(
+                OperationCompleted(
+                    operation="scan",
+                    result=batch_id,
+                    message=f"{total} archivos, {len(all_iocs)} IoCs, {len(all_alerts)} alertas",
+                )
+            )
             self.completed.emit(batch_id)
 
         except Exception as e:
             logger.exception(f"Error en ScanWorker: {e}")
+            self.event_bus.publish(
+                OperationFailed(
+                    operation="scan",
+                    error=str(e),
+                    error_type=type(e).__name__,
+                    message="Error en el escaneo",
+                )
+            )
             self.error.emit(str(e))

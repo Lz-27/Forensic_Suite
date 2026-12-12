@@ -50,3 +50,20 @@ def migrations_dir(tmp_path: Path, project_root: Path) -> Path:
     destination = tmp_path / "migrations"
     shutil.copytree(project_root / "migrations", destination)
     return destination
+
+
+@pytest.fixture()
+def core_database(tmp_path: Path, migrations_dir: Path):
+    """Base SQLite migrada hasta el esquema núcleo v2 (F2 )."""
+
+    from forensic_core.storage.connection import Database
+    from forensic_core.storage.migrations import MigrationRunner
+
+    db_path = tmp_path / "core.db"
+    MigrationRunner(
+        db_path,
+        migrations_dir=migrations_dir,
+        backup_dir=tmp_path / "backup",
+        backup_before_migration=False,
+    ).migrate()
+    return Database(db_path)
